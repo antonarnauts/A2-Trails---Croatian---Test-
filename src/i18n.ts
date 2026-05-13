@@ -654,7 +654,7 @@ i18n
               sending: 'Sending...',
               sendAnother: 'Send another message',
               success: 'Thank you for your message! We have received your request and will get back to you soon.',
-              error: 'Something went wrong. Please ensure you have verified your email with Formspree or contact us directly at antonarnauts@a2trails.com.',
+              error: 'Something went wrong. Please reach out to us directly at antonarnauts@a2trails.com.',
             },
           },
           seo: {

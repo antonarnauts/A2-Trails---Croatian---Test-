@@ -25,6 +25,7 @@ const MaintenanceFeature = ({ icon: Icon, title, description, features, image, i
         alt={`${title} - A2Trails Maintenance Service`} 
         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" 
         loading="lazy"
+        referrerPolicy="no-referrer"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-8">
         <div className="bg-brand-orange p-3 rounded-xl">

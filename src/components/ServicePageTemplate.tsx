@@ -24,6 +24,7 @@ export const ServicePageTemplate = ({ title, description, longDescription, featu
             src={getAssetPath(image)}
             alt={title}
             className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
           />
           <div className="absolute inset-0 bg-brand-dark"></div>
         </div>
@@ -74,6 +75,7 @@ export const ServicePageTemplate = ({ title, description, longDescription, featu
                 src={getAssetPath(image)}
                 alt={title}
                 className="w-full h-full object-cover"
+                referrerPolicy="no-referrer"
               />
             </motion.div>
           </div>

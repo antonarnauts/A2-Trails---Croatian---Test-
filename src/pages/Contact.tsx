@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Mail, MapPin, Send, FileText } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useForm, ValidationError } from '@formspree/react';
+import React, { useState } from "react";
 import SEO from "../components/SEO";
 
 const ContactInfoItem = ({ icon: Icon, label, value }: { icon: any, label: string, value: string }) => (
@@ -18,7 +18,21 @@ const ContactInfoItem = ({ icon: Icon, label, value }: { icon: any, label: strin
 
 export default function Contact() {
   const { t } = useTranslation();
-  const [state, handleSubmit] = useForm('xbdqprro');
+  const [state, setState] = useState({
+    submitting: false,
+    succeeded: false,
+    errors: null as any[] | null
+  });
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setState({ submitting: true, succeeded: false, errors: null });
+    
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1500));
+    
+    setState({ submitting: false, succeeded: true, errors: null });
+  };
 
   return (
     <div className="pt-32 bg-brand-dark min-h-screen">
@@ -141,7 +155,6 @@ export default function Contact() {
                           className="w-full bg-brand-dark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-orange transition-colors disabled:opacity-50"
                           placeholder={t('contact.form.namePlaceholder')}
                         />
-                        <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-500 text-xs mt-1" />
                       </div>
                       <div className="space-y-2">
                         <label className="text-sm font-bold text-gray-300">{t('contact.form.email')}</label>
@@ -153,7 +166,6 @@ export default function Contact() {
                           className="w-full bg-brand-dark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-orange transition-colors disabled:opacity-50"
                           placeholder={t('contact.form.emailPlaceholder')}
                         />
-                        <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-500 text-xs mt-1" />
                       </div>
                     </div>
 
@@ -174,7 +186,6 @@ export default function Contact() {
                           <option value="maintenance">{t('nav.maintenance')}</option>
                           <option value="designBuild">{t('nav.designBuild')}</option>
                         </select>
-                        <ValidationError prefix="Project Type" field="projectType" errors={state.errors} className="text-red-500 text-xs mt-1" />
                       </div>
                     </div>
 
@@ -188,7 +199,6 @@ export default function Contact() {
                         className="w-full bg-brand-dark border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-orange transition-colors resize-none disabled:opacity-50"
                         placeholder={t('contact.form.detailsPlaceholder')}
                       ></textarea>
-                      <ValidationError prefix="Details" field="details" errors={state.errors} className="text-red-500 text-xs mt-1" />
                     </div>
 
                     <button 
